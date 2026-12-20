@@ -176,7 +176,8 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     _hide_console()
     print(f"Генератор паролей: http://localhost:{PORT}")
-    webbrowser.open(f"http://localhost:{PORT}")
+    if not os.environ.get("EMBEDDED"):
+        webbrowser.open(f"http://localhost:{PORT}")
 
     def watchdog():
         while True:
